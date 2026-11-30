@@ -82,6 +82,26 @@ Unzip `sentra_data.zip` to get a `data/` folder of CSVs. It's about 40 MB zipped
 
 If `py` isn't found, try `python` instead. On a Mac, use `python3`.
 
+## If your laptop struggles
+
+`payments.csv` is the big file. If it won't load, read a fraction of it in chunks. Keep every payment you think is a scam, plus a random sample of the rest:
+
+```python
+FRAC = 0.05  # share of other payments to keep
+scam_ids = set()  # fill with the payment IDs you count as scams
+
+parts = []
+for chunk in pd.read_csv("data/payments.csv", chunksize=100_000):
+    is_scam = chunk["payment_id"].isin(scam_ids)
+    parts.append(chunk[is_scam])
+    parts.append(chunk[~is_scam].sample(frac=FRAC, random_state=42))
+payments = pd.concat(parts)
+```
+
+- **Load fewer columns** with `usecols=[...]` if you don't need them all.
+- **The sample changes the scam rate.** Each sampled non-scam payment stands for `1 / FRAC` real ones, so scale counts back up.
+- **Sample accounts, not rows,** if you need each customer's full payment history.
+
 ## Practicalities
 
 - **Groups:** about 5 people.
