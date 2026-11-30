@@ -58,10 +58,13 @@ A short group presentation:
 | `sentra_data.zip` | Seven CSV files: customers, accounts, payees, payments, sessions, scam reports, and the links between reports and payments |
 | `data_catalogue.md` | What each file and column means, and how the files join |
 | `slides/` | The first lecture, as PowerPoint and PDF |
+| `setup.pdf` | Laptop setup, step by step with screenshots |
 
 Unzip `sentra_data.zip` to get a `data/` folder of CSVs. It's about 40 MB zipped and 190 MB unzipped, and works in pandas on a normal laptop. There's no "is fraud" column: deciding what counts as fraud is part of the job.
 
 ## Getting set up (Windows)
+
+There's also a step-by-step guide with screenshots: [setup.pdf](setup.pdf).
 
 1. **Install Python** from [python.org](https://www.python.org/downloads/). Tick "Add python.exe to PATH" during install.
 2. **Install Git for Windows** from [git-scm.com](https://git-scm.com/download/win). The default options are fine.
