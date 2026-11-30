@@ -87,4 +87,3 @@ If `py` isn't found, try `python` instead. On a Mac, use `python3`.
 - **Groups:** about 5 people.
 - **Time:** one week.
 - **Levels:** everyone starts somewhere. New to coding? Learn enough pandas to find a few things worth presenting. More experienced? Go deeper, or build a model, but check it answers what the bank actually needs.
-- **Questions about the data:** [TBC: who to ask, and how]
