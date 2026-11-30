@@ -6,7 +6,7 @@ You're an intern at **Sentra Bank Ghana**. Some customers are being tricked into
 
 The **Head of Product** and the **Head of Data** are **not happy with how the bank catches scams today**. They think it misses most of them. They want to do better, but they don't yet know exactly what "better" looks like.
 
-They're away at a conference for two weeks. When they get back, they want a first conversation with you about the data and what could be done. **Your job is to prepare for that conversation.**
+They're away at a conference for a week. When they get back, they want a first conversation with you about the data and what could be done. **Your job is to prepare for that conversation.**
 
 **The remit is deliberately open.** There's no single right answer, and you aren't expected to do everything. A few things done well, with evidence, beat many things done thinly.
 
@@ -57,11 +57,34 @@ A short group presentation:
 |---|---|
 | `sentra_data.zip` | Seven CSV files: customers, accounts, payees, payments, sessions, scam reports, and the links between reports and payments |
 | `data_catalogue.md` | What each file and column means, and how the files join |
+| `slides/` | The first lecture, as PowerPoint and PDF |
 
 Unzip `sentra_data.zip` to get a `data/` folder of CSVs. It's about 40 MB zipped and 190 MB unzipped, and works in pandas on a normal laptop. There's no "is fraud" column: deciding what counts as fraud is part of the job.
+
+## Getting set up (Windows)
+
+1. **Install Python** from [python.org](https://www.python.org/downloads/). Tick "Add python.exe to PATH" during install.
+2. **Install Git for Windows** from [git-scm.com](https://git-scm.com/download/win). The default options are fine.
+3. **Clone this repo.** Open Git Bash and run:
+   ```
+   git clone https://github.com/DataMonsterBoy/sentra-scam-payments
+   cd sentra-scam-payments
+   ```
+4. **Unzip the data.** Right-click `sentra_data.zip`, choose Extract All, and set the destination to the `sentra-scam-payments` folder itself, so you get `sentra-scam-payments/data/`. The default adds an extra `sentra_data` folder.
+5. **Install Jupyter and pandas:** `py -m pip install jupyter pandas`
+6. **Start Jupyter** from the `sentra-scam-payments` folder: `py -m jupyter notebook`. It opens in your browser.
+7. **Create a notebook and run:**
+   ```python
+   import pandas as pd
+   payments = pd.read_csv("data/payments.csv")
+   payments.head()
+   ```
+
+If `py` isn't found, try `python` instead. On a Mac, use `python3`.
 
 ## Practicalities
 
 - **Groups:** about 5 people.
-- **Time:** two weeks.
+- **Time:** one week.
+- **Levels:** everyone starts somewhere. New to coding? Learn enough pandas to find a few things worth presenting. More experienced? Go deeper, or build a model, but check it answers what the bank actually needs.
 - **Questions about the data:** [TBC: who to ask, and how]
