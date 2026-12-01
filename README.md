@@ -59,6 +59,7 @@ A short group presentation:
 | `data_catalogue.md` | What each file and column means, and how the files join |
 | `slides/` | The first lecture, as PowerPoint and PDF |
 | `setup.pdf` | Laptop setup, step by step with screenshots |
+| `colab_getting_started.ipynb` | A starter notebook for Google Colab, which runs in the browser with nothing to install. [Open it in Colab](https://colab.research.google.com/github/DataMonsterBoy/sentra-scam-payments/blob/main/colab_getting_started.ipynb) |
 
 Unzip `sentra_data.zip` to get a `data/` folder of CSVs. It's about 40 MB zipped and 190 MB unzipped, and works in pandas on a normal laptop. There's no "is fraud" column: deciding what counts as fraud is part of the job.
 
