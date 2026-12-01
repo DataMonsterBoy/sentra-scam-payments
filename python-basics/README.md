@@ -30,6 +30,10 @@ Every programmer sees red error messages every day. Read the last line: it tells
 
 ---
 
+## Day 1 notebook
+
+[day1_notebook.ipynb](day1_notebook.ipynb): the code from the first class. Open it in Jupyter, or read it on GitHub.
+
 ## Exercise sheets
 
 Do them in order. Each exercise explains one idea, gives an example, then asks you to write your own code. Check your output against **You should see**.
