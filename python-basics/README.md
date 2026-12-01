@@ -28,107 +28,15 @@ Every programmer sees red error messages every day. Read the last line: it tells
 
 ---
 
-## Exercises
+## Exercise sheets
 
-Work in pairs. Do them in order. Stuck for more than 5 minutes? Ask your neighbour, then ask me.
+Do them in order. Each exercise explains one idea, gives an example, then asks you to write your own code. Check your output against **You should see**.
 
-### 1. Print and maths
-
-```python
-print("Hello, Ghana!")
-print(250 * 12)
-```
-
-1. Print your name.
-2. You save GHS 150 a week. How much is that in a year (52 weeks)?
-3. A phone costs GHS 2,400. You pay it off over 6 months. How much is each month?
-
-### 2. Variables and types
-
-```python
-name = "Ama"         # str: text
-age = 21             # int: a whole number
-balance = 500.50     # float: a number with a decimal point
-is_student = True    # bool: True or False
-print(type(balance))
-```
-
-1. Make one variable of each type about yourself and print each one.
-2. Print the `type()` of each. Do they match the comments above?
-3. Add 100 to `balance` and print the new balance.
-
-### 3. Joining text and numbers
-
-```python
-name = "Kofi"
-amount = 50
-print(f"You have sent GHS {amount} to {name}")
-```
-
-1. Print a message like a MoMo receipt: "You have sent GHS 50 to Kofi. Your new balance is GHS 450."
-2. Use variables for the name, the amount and the balance, so you only change them in one place.
-
-### 4. Asking the user: `input`
-
-```python
-name = input("What is your name? ")
-amount = float(input("How much do you want to send? "))
-print(f"Sending GHS {amount} to {name}")
-```
-
-`input` always gives you text. `float(...)` turns it into a number so you can do maths with it.
-
-1. Ask for an amount and print the amount plus a 1% fee.
-2. What happens if you remove `float(...)` and add 10 to the amount? Read the error.
-
-### 5. Making decisions: `if`
-
-```python
-amount = float(input("Amount: "))
-if amount >= 5000:
-    print("Warning: is this a scam?")
-else:
-    print("Payment sent")
-```
-
-The spaces at the start of the line matter. They show which lines belong to the `if`.
-
-1. Run it with 100, then 5000, then 9000.
-2. Change the rule so the warning shows for 1,000 or more.
-3. Add `elif` for a middle band: 1,000 to 4,999 shows "Please double-check the name."
-
-### 6. Lists and `for` loops
-
-```python
-payments = [50, 200, 7000, 30, 1500]
-for amount in payments:
-    print(amount)
-```
-
-1. Add up all the payments with a loop. (Start with `total = 0`.)
-2. Find the biggest payment. (Check your answer with `max(payments)`.)
-3. Count how many payments would get a warning under the GHS 5,000 rule.
-
-### 7. Files
-
-```python
-with open("receipt.txt", "w") as f:
-    f.write("Sent GHS 50 to Kofi\n")
-```
-
-1. Run it, then find `receipt.txt` on your laptop. (It's in the same folder as your code.)
-2. Change `"w"` to `"a"` and run it three times. What changed?
-3. Read the file back:
-   ```python
-   with open("receipt.txt") as f:
-       print(f.read())
-   ```
-
-### Stretch
-
-1. Ask for 5 payment amounts with a loop, save them in a list, then print the total and the biggest.
-2. Write each payment from your list to a file, one per line.
-3. Change the colours or numbers in `01_spiral.py` and make your own pattern.
+| Sheet | Covers |
+|---|---|
+| [Sheet 1: Recap](sheet1_recap.md) | Maths, types, strings, lists, loops, if |
+| [Sheet 2: Input and dictionaries](sheet2_input_and_dictionaries.md) | Asking the user for input, storing things by name, counting |
+| [Sheet 3: Functions](sheet3_functions.md) | Writing your own functions |
 
 ---
 
