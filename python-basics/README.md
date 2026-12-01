@@ -21,6 +21,7 @@ To copy code from this page, hover over a code box and click the copy button in 
 | `02_ghana_flag.py` | Draws the flag of Ghana |
 | `03_million_payments.py` | Reads all 1.17 million Sentra payments in a few seconds. Needs `sentra_data.zip` in the same folder, or one folder up |
 | `04_mini_momo.py` | A tiny mobile money app with a scam check. You'll build your own by the end of the week |
+| `05_talking_laptop.py` | Makes your laptop talk. Type something and it says it out loud |
 
 To get a file: open it on GitHub, click the download button ("Download raw file"), then open it in IDLE and press F5.
 
