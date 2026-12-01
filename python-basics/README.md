@@ -40,6 +40,10 @@ Do them in order. Each exercise explains one idea, gives an example, then asks y
 | [Sheet 2: Input and dictionaries](sheet2_input_and_dictionaries.md) | Asking the user for input, storing things by name, counting |
 | [Sheet 3: Functions](sheet3_functions.md) | Writing your own functions |
 
+## Project
+
+[Turtle race](turtle_race.md): build a racing game step by step, then add your own twist.
+
 ---
 
 ## Project: build your own Mini MoMo

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project: Turtle race</title><style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; line-height: 1.55; color: #1b2735; background: #fff; font-size: 17px; }
+h1 { color: #1b2735; border-bottom: 3px solid #369e77; padding-bottom: 6px; }
+h2 { color: #369e77; margin-top: 2em; }
+h3 { margin-top: 1.6em; }
+hr { border: 0; border-top: 1px solid #dde3e8; margin: 2em 0; }
+code { font-family: Consolas, 'Courier New', monospace; background: #eef7f3; padding: 1px 5px; border-radius: 4px; font-size: 0.95em; }
+.block { position: relative; margin: 12px 0; }
+pre { line-height: 1.4; background: #1b2735; color: #f4f7f9; padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 0; }
+pre code { background: none; color: inherit; padding: 0; font-size: 15px; }
+pre.output { background: #f4f7f9; color: #1b2735; border: 1px solid #dde3e8; }
+button.copy { position: absolute; top: 8px; right: 8px; font: 13px Segoe UI, Arial, sans-serif; padding: 4px 10px; border-radius: 5px; border: 0; background: #61edb8; color: #1b2735; cursor: pointer; }
+table { border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #dde3e8; padding: 6px 10px; text-align: left; }
+th { background: #eef7f3; }
+a { color: #2a7d5e; }
+</style></head><body>
+<h1>Project: Turtle race</h1>
+<p>Build a game where five turtles race across the screen and you bet cedis on the winner. Then add your own twist.</p>
+<h2>How this works</h2>
+<ul>
+<li><strong>Type everything yourself.</strong> Don't copy and paste. You learn far more from typing and fixing your own mistakes.</li>
+<li>Each step tells you <strong>what to build</strong> and shows you any <strong>new tools</strong> with a small example. The example is never the answer, so you have to work out how to use it.</li>
+<li>Stuck? Read the <strong>Think about it</strong> questions first, then talk to your group, then open the hints one at a time.</li>
+<li>Build everything in <strong>one file</strong>. In IDLE: File → New File, save it as <code>race.py</code>, and press <strong>F5</strong> to run it after every step.</li>
+<li>Keep <code>turtle.done()</code> as the <strong>last line</strong> of your file. It keeps the window open.</li>
+</ul>
+<h2>The turtle screen</h2>
+<p><code>turtle.setup(800, 500)</code> makes a window 800 wide and 500 tall. Positions are <code>(x, y)</code>:</p>
+<ul>
+<li><code>(0, 0)</code> is the <strong>middle</strong> of the window.</li>
+<li><code>x</code> goes from -400 on the <strong>left</strong> to 400 on the <strong>right</strong>.</li>
+<li><code>y</code> goes from -250 at the <strong>bottom</strong> to 250 at the <strong>top</strong>.</li>
+</ul>
+<p>Our race starts at <code>x = -300</code> and finishes at <code>x = 300</code>.</p>
+<hr />
+<h2>Step 1: One turtle on the start line</h2>
+<p><strong>Build:</strong> a red turtle (shaped like a turtle) standing on the start line, at <code>(-300, 0)</code>.</p>
+<p><strong>New tools:</strong></p>
+<pre><code class="language-python">import turtle
+
+turtle.setup(800, 500)        # make the window
+bob = turtle.Turtle()         # make a new turtle called bob
+bob.shape(&quot;turtle&quot;)           # make it look like a turtle
+bob.color(&quot;blue&quot;)             # make it blue
+bob.penup()                   # lift the pen, so it doesn't draw when it moves
+bob.goto(200, 100)            # move to x = 200, y = 100
+
+turtle.done()
+</code></pre>
+<p><strong>Think about it:</strong> what happens if you leave out <code>penup()</code>? Try it and see.</p>
+<p><strong>You should see:</strong> one red turtle on the left of the window, halfway up.</p>
+<hr />
+<h2>Step 2: The finish line</h2>
+<p><strong>Build:</strong> a straight line from <code>(300, 200)</code> down to <code>(300, -200)</code>.</p>
+<p>Use a <strong>second</strong> turtle to draw it. Call it <code>pen</code>. You don't need any new tools.</p>
+<p><strong>Think about it:</strong></p>
+<ul>
+<li>A new turtle starts in the middle, at <code>(0, 0)</code>, with its pen down. How do you get it to the top of the finish line <strong>without</strong> drawing a line on the way?</li>
+<li>How do you make it draw from there to the bottom?</li>
+<li><code>pen.hideturtle()</code> hides the pen's arrow. Where should it go?</li>
+</ul>
+<details><summary>Hint 1</summary>
+Lift the pen, go to the top of the line, put the pen down, then go to the bottom of the line.
+</details>
+
+<details><summary>Hint 2</summary>
+<code>pen.penup()</code>, then <code>pen.goto(300, 200)</code>, then <code>pen.pendown()</code>, then one more <code>goto</code>.
+</details>
+
+<p><strong>You should see:</strong> your red turtle on the left and a black line on the right.</p>
+<hr />
+<h2>Step 3: Make it move</h2>
+<p><strong>Build:</strong> make your red turtle jump forward a random distance (between 1 and 10) again and again, until it reaches the finish line. Then print <code>Finished!</code>.</p>
+<p><strong>New tools:</strong></p>
+<pre><code class="language-python">import random
+
+dice = random.randint(1, 6)   # a random whole number from 1 to 6
+print(dice)
+
+bob.forward(50)               # move bob forward 50 steps
+print(bob.xcor())             # bob's x position right now
+</code></pre>
+<p><code>import random</code> goes at the <strong>top</strong> of your file, next to <code>import turtle</code>.</p>
+<p><strong>Think about it:</strong></p>
+<ul>
+<li>You don't know how many jumps it will take. Do you need a <code>for</code> loop or a <code>while</code> loop?</li>
+<li>What should the loop check each time? (Where is the finish line?)</li>
+</ul>
+<details><summary>Hint 1</summary>
+Use a <code>while</code> loop that keeps going while the turtle's x position is less than 300.
+</details>
+
+<details><summary>Hint 2</summary>
+Inside the loop, move forward by <code>random.randint(1, 10)</code>.
+</details>
+
+<p><strong>You should see:</strong> the turtle shuffles across to the finish line, then <code>Finished!</code> appears in the shell.</p>
+<hr />
+<h2>Step 4: Five racers</h2>
+<p><strong>Build:</strong> five turtles on the start line, coloured red, gold, green, blue and purple, one above the other. Their <code>y</code> positions are 120, 60, 0, -60 and -120.</p>
+<p>Replace your single red turtle and the step 3 loop. We'll make them race in step 5.</p>
+<p><strong>New tools:</strong> nothing new. You need a list, a <code>for</code> loop and <code>.append()</code> from sheet 1.</p>
+<p><strong>Think about it:</strong></p>
+<ul>
+<li>You need 5 turtles. You could write the same 5 lines 5 times, but what's a better way?</li>
+<li>You'll need all 5 turtles again later, to make them race. Where can you keep them?</li>
+<li>The <code>y</code> position goes down by 60 each time. How can a loop change a number each time round?</li>
+</ul>
+<details><summary>Hint 1</summary>
+Make a list of the five colours. Loop over it, and make one turtle each time round the loop.
+</details>
+
+<details><summary>Hint 2</summary>
+Before the loop, make an empty list: <code>racers = []</code>. Inside the loop, add each new turtle with <code>racers.append(...)</code>.
+</details>
+
+<details><summary>Hint 3</summary>
+Before the loop, set <code>y = 120</code>. At the end of the loop, set <code>y = y - 60</code>.
+</details>
+
+<p><strong>You should see:</strong> five coloured turtles lined up on the left. Check with <code>print(len(racers))</code>, which should print <code>5</code>.</p>
+<hr />
+<h2>Step 5: The race</h2>
+<p><strong>Build:</strong> in each round, every turtle moves forward a random amount. The first turtle to reach <code>x = 300</code> wins. Print the winner, for example <code>The winner is green!</code>.</p>
+<p><strong>New tools:</strong></p>
+<pre><code class="language-python">winner = None          # None means &quot;nothing yet&quot;
+if winner is None:
+    print(&quot;No winner yet&quot;)
+
+for number in [3, 8, 12, 5]:
+    if number &gt; 10:
+        print(f&quot;Found {number}&quot;)
+        break          # stop the for loop straight away
+</code></pre>
+<p><code>racer.pencolor()</code> gives you a turtle's colour as text, like <code>"green"</code>.</p>
+<p><strong>Think about it:</strong></p>
+<ul>
+<li>You need two loops: one for the <strong>rounds</strong>, and one for <strong>each turtle</strong> in a round. Which one goes inside the other?</li>
+<li>How does the program remember who won?</li>
+<li>When should the race stop?</li>
+</ul>
+<details><summary>Hint 1</summary>
+The outer loop is <code>while winner is None:</code>. The inner loop goes through your list of racers.
+</details>
+
+<details><summary>Hint 2</summary>
+Inside the inner loop: move the turtle, then check if its x position is 300 or more. If it is, set <code>winner</code> to that turtle and <code>break</code>.
+</details>
+
+<p><strong>You should see:</strong> all five turtles race, and the shell prints the winner's colour. Run it a few times. Does a different turtle win?</p>
+<hr />
+<h2>Step 6: Show the winner on screen</h2>
+<p><strong>Build:</strong> write the winner on the screen, in big letters at the top, for example <code>green wins!</code>.</p>
+<p><strong>New tools:</strong></p>
+<pre><code class="language-python">bob.write(&quot;Hello!&quot;, align=&quot;center&quot;, font=(&quot;Arial&quot;, 24, &quot;bold&quot;))
+</code></pre>
+<p><code>write</code> puts text on the screen where the turtle is standing.</p>
+<p><strong>Think about it:</strong></p>
+<ul>
+<li>Which turtle should do the writing? (Not one of the racers.)</li>
+<li>Where should it be standing first? Try <code>(0, 200)</code>.</li>
+<li>Is its pen up or down? What happens if it's down when it moves?</li>
+</ul>
+<p><strong>You should see:</strong> the winner's colour in big letters at the top of the window.</p>
+<hr />
+<h2>Step 7: Place a bet</h2>
+<p><strong>Build:</strong> before the race starts, ask the player which turtle will win. If they type something that isn't one of the colours, keep asking. After the race, tell them if they won the bet.</p>
+<p><strong>New tools:</strong> nothing new. You need <code>input</code>, <code>in</code>, <code>while</code> and <code>if</code>.</p>
+<p><strong>Think about it:</strong></p>
+<ul>
+<li>Where in your file should the question go? Before or after the race?</li>
+<li>How can you check whether what they typed is one of the colours?</li>
+<li>How do you keep asking until the answer is OK?</li>
+</ul>
+<details><summary>Hint 1</summary>
+<code>while bet not in colours:</code> keeps going until the answer is one of the colours.
+</details>
+
+<p><strong>You should see:</strong></p>
+<pre class="output"><code>Which turtle will win? ['red', 'gold', 'green', 'blue', 'purple']: pink
+Please type one of the colours: gold
+</code></pre>
+<p>Then the race runs, and the shell says whether you won.</p>
+<hr />
+<h2>Step 8: Money and more races</h2>
+<p><strong>Build:</strong></p>
+<ol>
+<li>The player starts with 100 cedis.</li>
+<li>Before each race, ask which turtle <strong>and</strong> how much they bet. The bet must be between 1 and the money they have.</li>
+<li>If their turtle wins, they get <strong>4 times</strong> their bet. If it loses, they lose their bet. Print their money.</li>
+<li>Ask <code>Race again? (yes/no)</code>. Keep racing until they say no or run out of money.</li>
+<li>At the end, print how much money they finish with.</li>
+</ol>
+<p><strong>Think about it:</strong></p>
+<ul>
+<li>What has to happen to the turtles before every new race?</li>
+<li>The winner message from the last race is still on the screen. <code>bob.clear()</code> deletes everything a turtle has drawn or written. But if you clear the turtle that drew the finish line, the line disappears too. How can you avoid that?</li>
+<li>With 5 turtles, you'd expect to win about 1 race in 5. If you win, you get 4 times your bet. Is the game fair? Would you change it?</li>
+</ul>
+<details><summary>Hint 1</summary>
+Put the whole betting and racing part inside a <code>while</code> loop.
+</details>
+
+<details><summary>Hint 2</summary>
+Before each race, loop through the racers and send each one back to <code>x = -300</code> at its own <code>y</code>.
+</details>
+
+<details><summary>Hint 3</summary>
+Make a third turtle just for writing messages. Then you can clear it without losing the finish line.
+</details>
+
+<p><strong>You should see something like:</strong></p>
+<pre class="output"><code>You have 100 cedis.
+Which turtle will win? ['red', 'gold', 'green', 'blue', 'purple']: red
+How many cedis do you bet? (1 to 100): 30
+You won! You now have 220 cedis.
+Race again? (yes/no): no
+Game over. You finish with 220 cedis.
+</code></pre>
+<hr />
+<h2>Your twist</h2>
+<p>Your game works. Now make it yours. Pick ideas from this list, or invent your own:</p>
+<ul>
+<li><strong>Names.</strong> Give each turtle a name, like "Kofi the Quick". (Hint: a dictionary from colour to name.)</li>
+<li><strong>Scoreboard.</strong> Count how many races each turtle has won, and print the table after every race. (Hint: a dictionary from colour to wins.)</li>
+<li><strong>Countdown.</strong> Show 3, 2, 1, GO! on the screen before the race. (Hint: <code>import time</code> and <code>time.sleep(1)</code> waits one second.)</li>
+<li><strong>Lanes.</strong> Draw a line between each lane.</li>
+<li><strong>Background.</strong> <code>turtle.bgcolor("lightgreen")</code> changes the background colour.</li>
+<li><strong>Bigger turtles.</strong> <code>racer.shapesize(2)</code> makes a turtle twice as big.</li>
+<li><strong>Podium.</strong> Show 1st, 2nd and 3rd place, not just the winner.</li>
+<li><strong>Power-ups.</strong> Sometimes a turtle gets a lucky boost and jumps forward 30.</li>
+<li><strong>Fair odds.</strong> Change the payout to depend on how often each turtle has won before.</li>
+<li><strong>Photo finish.</strong> What if two turtles cross the line in the same round? Make it fair.</li>
+<li><strong>More racers.</strong> Let the player choose how many turtles race.</li>
+</ul>
+<p>Wanting to add something you don't know how to do yet is normal. Ask your group, search online or ask an AI, then test what you find. Make sure you understand every line you add.</p>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var wrap = document.createElement('div'); wrap.className = 'block';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  if (pre.className === 'output') { return; }
+  var b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+  b.onclick = function () {
+    var text = pre.innerText;
+    var done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand('copy'); document.body.removeChild(t); done();
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  };
+  wrap.appendChild(b);
+});
+</script></body></html>
