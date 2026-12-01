@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sheet 1: Recap</title><style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; line-height: 1.55; color: #1b2735; background: #fff; font-size: 17px; }
+h1 { color: #1b2735; border-bottom: 3px solid #369e77; padding-bottom: 6px; }
+h2 { color: #369e77; margin-top: 2em; }
+h3 { margin-top: 1.6em; }
+hr { border: 0; border-top: 1px solid #dde3e8; margin: 2em 0; }
+code { font-family: Consolas, 'Courier New', monospace; background: #eef7f3; padding: 1px 5px; border-radius: 4px; font-size: 0.95em; }
+.block { position: relative; margin: 12px 0; }
+pre { line-height: 1.4; background: #1b2735; color: #f4f7f9; padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 0; }
+pre code { background: none; color: inherit; padding: 0; font-size: 15px; }
+pre.output { background: #f4f7f9; color: #1b2735; border: 1px solid #dde3e8; }
+button.copy { position: absolute; top: 8px; right: 8px; font: 13px Segoe UI, Arial, sans-serif; padding: 4px 10px; border-radius: 5px; border: 0; background: #61edb8; color: #1b2735; cursor: pointer; }
+table { border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #dde3e8; padding: 6px 10px; text-align: left; }
+th { background: #eef7f3; }
+a { color: #2a7d5e; }
+</style></head><body>
+<h1>Sheet 1: Recap</h1>
+<p>Each exercise shows you an idea with an example, then asks you to write your own code. Check your output matches <strong>You should see</strong>. Work in pairs.</p>
+<hr />
+<h2>1.1 Maths</h2>
+<p>Python can do maths with <code>+</code>, <code>-</code>, <code>*</code> (times) and <code>/</code> (divide).</p>
+<pre><code class="language-python">x = 10
+y = 4
+print(x + y)
+</code></pre>
+<p><strong>Your turn.</strong> Make two variables, <code>a = 7</code> and <code>b = 3</code>. Print <code>a</code> plus <code>b</code>, then <code>a</code> minus <code>b</code>, then <code>a</code> times <code>b</code>, then <code>a</code> divided by <code>b</code>.</p>
+<p>You should see:</p>
+<pre class="output"><code>10
+4
+21
+2.3333333333333335
+</code></pre>
+<hr />
+<h2>1.2 Whole-number division and remainders</h2>
+<p><code>//</code> divides and throws away the remainder. <code>%</code> gives you <strong>only</strong> the remainder.</p>
+<pre><code class="language-python">print(10 // 3)   # 3, because 3 goes into 10 three times
+print(10 % 3)    # 1, because 10 = 3 x 3, remainder 1
+</code></pre>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Print <code>17 // 5</code> and <code>17 % 5</code>.</li>
+<li>A number is <strong>even</strong> if dividing it by 2 leaves no remainder. Print <code>20 % 2</code> and <code>21 % 2</code>.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>3
+2
+0
+1
+</code></pre>
+<hr />
+<h2>1.3 Types</h2>
+<p>Every value has a type. <code>int</code> is a whole number, <code>float</code> has a decimal point, and <code>str</code> (string) is text in quotes. <code>type()</code> tells you which one you have.</p>
+<pre><code class="language-python">print(type(3.5))   # &lt;class 'float'&gt;
+</code></pre>
+<p>You can change a type: <code>int("5")</code> turns the text <code>"5"</code> into the number <code>5</code>, and <code>str(5)</code> turns the number into text.</p>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Print the type of <code>7</code>, then of <code>7.0</code>, then of <code>"7"</code>.</li>
+<li>Print <code>"7" + "3"</code>. (Two strings joined together.)</li>
+<li>Print <code>int("7") + 3</code>. (A number added to a number.)</li>
+<li>Print <code>str(7) + "3"</code>.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+73
+10
+73
+</code></pre>
+<hr />
+<h2>1.4 Strings</h2>
+<p>You can put variables inside text with an f-string: put <code>f</code> before the quotes and the variable in <code>{ }</code>. <code>len()</code> counts the letters. <code>.upper()</code> makes capitals. <code>[0]</code> gets the first letter and <code>[-1]</code> gets the last.</p>
+<pre><code class="language-python">word = &quot;Ghana&quot;
+print(f&quot;I love {word}&quot;)   # I love Ghana
+print(len(word))          # 5
+print(word[0])            # G
+print(word[-1])           # a
+</code></pre>
+<p><strong>Your turn.</strong> Make a variable <code>city = "Kumasi"</code>. Then print:</p>
+<ol>
+<li><code>I live in Kumasi</code>, using an f-string.</li>
+<li>How many letters are in <code>city</code>.</li>
+<li><code>city</code> in capital letters.</li>
+<li>The first letter.</li>
+<li>The last letter.</li>
+<li>The third letter. (Careful: counting starts at 0, so the first letter is <code>[0]</code>.)</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>I live in Kumasi
+6
+KUMASI
+K
+i
+m
+</code></pre>
+<hr />
+<h2>1.5 Lists</h2>
+<p>A list holds many values. You get items out by their position (the <strong>index</strong>), counting from 0. Negative numbers count from the end: <code>[-1]</code> is the last item, <code>[-2]</code> the one before it.</p>
+<pre><code class="language-python">colours = [&quot;red&quot;, &quot;gold&quot;, &quot;green&quot;, &quot;black&quot;]
+print(colours[0])    # red
+print(colours[-1])   # black
+colours.append(&quot;white&quot;)   # adds to the end
+print(colours[1:3])  # items 1 and 2: ['gold', 'green']
+</code></pre>
+<p><code>[1:3]</code> is a <strong>slice</strong>. It starts at index 1 and stops <strong>before</strong> index 3.</p>
+<p><strong>Your turn.</strong> Make <code>numbers = [4, 8, 15, 16, 23, 42]</code>. Then print:</p>
+<ol>
+<li>The first item.</li>
+<li>The last item.</li>
+<li>The third item from the start.</li>
+<li>The second item from the end.</li>
+<li>How many items are in the list, using <code>len()</code>.</li>
+<li>Add <code>50</code> to the end with <code>.append()</code>, then print the whole list.</li>
+<li>The items at index 1, 2 and 3, using a slice.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>4
+42
+15
+23
+6
+[4, 8, 15, 16, 23, 42, 50]
+[8, 15, 16]
+</code></pre>
+<hr />
+<h2>1.6 For loops with <code>range</code></h2>
+<p><code>range(5)</code> gives the numbers 0, 1, 2, 3, 4. It stops <strong>before</strong> 5. <code>range(2, 5)</code> gives 2, 3, 4.</p>
+<pre><code class="language-python">for i in range(3):
+    print(&quot;Hello&quot;)    # prints Hello three times
+</code></pre>
+<p>The spaces before <code>print</code> matter. They show which lines are inside the loop.</p>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Print the numbers 0 to 4 with a loop.</li>
+<li>Print the numbers 1 to 10 with a loop.</li>
+<li>Print the squares of 1 to 5 (each number times itself).</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>0
+1
+2
+3
+4
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+1
+4
+9
+16
+25
+</code></pre>
+<hr />
+<h2>1.7 Loops over a list</h2>
+<p>A loop can go through every item in a list. To add things up, start with a variable at 0 and add to it each time round the loop.</p>
+<pre><code class="language-python">ages = [20, 25, 30]
+total = 0
+for age in ages:
+    total = total + age
+print(total)   # 75
+</code></pre>
+<p><strong>Your turn.</strong> Make <code>prices = [12, 45, 7, 30, 18, 25]</code>. Write a separate loop for each of these and <strong>don't use</strong> <code>sum()</code>, <code>max()</code> or <code>min()</code>.</p>
+<ol>
+<li>Add up all the prices with a loop. Print the total.</li>
+<li>Keep track of the largest price with an <code>if</code> statement and print it at the end. (Hint: start with <code>largest = prices[0]</code>, then inside the loop, if the price is bigger than <code>largest</code>, replace <code>largest</code>.)</li>
+<li>Do the same for the smallest price.</li>
+<li>Count how many prices are more than 20. (Start with <code>count = 0</code>.)</li>
+<li>Print the average price: the total divided by how many prices there are.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>137
+45
+7
+3
+22.833333333333332
+</code></pre>
+<p>When you've finished, check your answers with <code>sum(prices)</code>, <code>max(prices)</code> and <code>min(prices)</code>.</p>
+<hr />
+<h2>1.8 If, elif, else</h2>
+<p><code>if</code> checks something. <code>elif</code> ("else if") checks something else if the first wasn't true. <code>else</code> catches everything left over.</p>
+<pre><code class="language-python">temperature = 28
+if temperature &gt;= 30:
+    print(&quot;Hot&quot;)
+elif temperature &gt;= 20:
+    print(&quot;Warm&quot;)
+else:
+    print(&quot;Cool&quot;)
+</code></pre>
+<p><strong>Your turn.</strong> Loop through <code>scores = [85, 62, 47, 70, 91]</code>. For each score, print the score and a grade:</p>
+<ul>
+<li>70 or more is <code>A</code></li>
+<li>50 to 69 is <code>B</code></li>
+<li>below 50 is <code>C</code></li>
+</ul>
+<p>You should see:</p>
+<pre class="output"><code>85: A
+62: B
+47: C
+70: A
+91: A
+</code></pre>
+<hr />
+<h2>1.9 Putting it together</h2>
+<p><strong>Your turn.</strong> Print all the even numbers from 1 to 20 using a loop, an <code>if</code> and <code>%</code>.</p>
+<p>You should see:</p>
+<pre class="output"><code>2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+</code></pre>
+<hr />
+<h2>1.10 Challenge: FizzBuzz</h2>
+<p>A classic programming puzzle. <strong>Your turn.</strong> For each number from 1 to 15:</p>
+<ul>
+<li>if it divides by 3 <strong>and</strong> by 5, print <code>FizzBuzz</code></li>
+<li>otherwise, if it divides by 3, print <code>Fizz</code></li>
+<li>otherwise, if it divides by 5, print <code>Buzz</code></li>
+<li>otherwise, print the number</li>
+</ul>
+<p>You should see:</p>
+<pre class="output"><code>1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+</code></pre>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var wrap = document.createElement('div'); wrap.className = 'block';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  if (pre.className === 'output') { return; }
+  var b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+  b.onclick = function () {
+    var text = pre.innerText;
+    var done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand('copy'); document.body.removeChild(t); done();
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  };
+  wrap.appendChild(b);
+});
+</script></body></html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sheet 3: Functions</title><style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; line-height: 1.55; color: #1b2735; background: #fff; font-size: 17px; }
+h1 { color: #1b2735; border-bottom: 3px solid #369e77; padding-bottom: 6px; }
+h2 { color: #369e77; margin-top: 2em; }
+h3 { margin-top: 1.6em; }
+hr { border: 0; border-top: 1px solid #dde3e8; margin: 2em 0; }
+code { font-family: Consolas, 'Courier New', monospace; background: #eef7f3; padding: 1px 5px; border-radius: 4px; font-size: 0.95em; }
+.block { position: relative; margin: 12px 0; }
+pre { line-height: 1.4; background: #1b2735; color: #f4f7f9; padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 0; }
+pre code { background: none; color: inherit; padding: 0; font-size: 15px; }
+pre.output { background: #f4f7f9; color: #1b2735; border: 1px solid #dde3e8; }
+button.copy { position: absolute; top: 8px; right: 8px; font: 13px Segoe UI, Arial, sans-serif; padding: 4px 10px; border-radius: 5px; border: 0; background: #61edb8; color: #1b2735; cursor: pointer; }
+table { border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #dde3e8; padding: 6px 10px; text-align: left; }
+th { background: #eef7f3; }
+a { color: #2a7d5e; }
+</style></head><body>
+<h1>Sheet 3: Functions</h1>
+<p>A function is a piece of code with a name. You write it once, then use it as many times as you like. You've already used functions: <code>print()</code>, <code>len()</code> and <code>input()</code>.</p>
+<p>Check your output matches <strong>You should see</strong>. Work in pairs.</p>
+<hr />
+<h2>3.1 Your first function</h2>
+<p><code>def</code> makes a function. The name in brackets is a <strong>parameter</strong>: a value you pass in when you use the function.</p>
+<pre><code class="language-python">def shout(word):
+    print(word.upper())
+
+shout(&quot;hello&quot;)   # HELLO
+shout(&quot;accra&quot;)   # ACCRA
+</code></pre>
+<p><strong>Your turn.</strong> Write a function <code>greet(name)</code> that prints a hello message. Use it twice.</p>
+<p>You should see:</p>
+<pre class="output"><code>Hello, Ama!
+Hello, Kofi!
+</code></pre>
+<hr />
+<h2>3.2 Giving back a value with <code>return</code></h2>
+<p><code>print</code> shows a value on the screen. <code>return</code> gives the value back, so you can store it and use it later.</p>
+<pre><code class="language-python">def double(number):
+    return number * 2
+
+answer = double(5)
+print(answer + 1)   # 11
+</code></pre>
+<p><strong>Your turn.</strong> Write a function <code>add(a, b)</code> that returns <code>a</code> plus <code>b</code>.</p>
+<ol>
+<li>Print <code>add(2, 3)</code>.</li>
+<li>Store <code>add(10, 20)</code> in a variable called <code>result</code>, then print <code>result</code> times 2.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>5
+60
+</code></pre>
+<hr />
+<h2>3.3 Two parameters</h2>
+<p><strong>Your turn.</strong> Write a function <code>area(width, height)</code> that returns the area of a rectangle (width times height). Print <code>area(4, 5)</code> and <code>area(10, 3)</code>.</p>
+<p>You should see:</p>
+<pre class="output"><code>20
+30
+</code></pre>
+<hr />
+<h2>3.4 Returning True or False</h2>
+<p><strong>Your turn.</strong> Write a function <code>is_even(number)</code> that returns <code>True</code> if the number is even and <code>False</code> if not. Print <code>is_even(4)</code> and <code>is_even(7)</code>.</p>
+<p>You should see:</p>
+<pre class="output"><code>True
+False
+</code></pre>
+<hr />
+<h2>3.5 A function with a loop</h2>
+<p><strong>Your turn.</strong> Write a function <code>largest(numbers)</code> that takes a list and returns the biggest number. Use a loop and an <code>if</code>, like sheet 1 exercise 1.7. Don't use <code>max()</code>.</p>
+<p>Print <code>largest([3, 9, 2, 7])</code> and <code>largest([-5, -2, -8])</code>.</p>
+<p>You should see:</p>
+<pre class="output"><code>9
+-2
+</code></pre>
+<hr />
+<h2>3.6 Average</h2>
+<p><strong>Your turn.</strong> Write a function <code>average(numbers)</code> that returns the average of a list. Print <code>average([2, 4, 6, 8])</code>.</p>
+<p>You should see:</p>
+<pre class="output"><code>5.0
+</code></pre>
+<hr />
+<h2>3.7 Challenge: counting vowels</h2>
+<p><code>in</code> works on strings too: <code>"a" in "aeiou"</code> is <code>True</code>.</p>
+<p><strong>Your turn.</strong> Write a function <code>count_vowels(word)</code> that returns how many of the letters a, e, i, o and u are in a word.</p>
+<ol>
+<li>Print <code>count_vowels("banana")</code>.</li>
+<li>Print <code>count_vowels("Accra")</code>. Why is the answer 1 and not 2?</li>
+<li>Fix it by passing <code>"Accra".lower()</code> instead.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>3
+1
+2
+</code></pre>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var wrap = document.createElement('div'); wrap.className = 'block';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  if (pre.className === 'output') { return; }
+  var b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+  b.onclick = function () {
+    var text = pre.innerText;
+    var done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand('copy'); document.body.removeChild(t); done();
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  };
+  wrap.appendChild(b);
+});
+</script></body></html>

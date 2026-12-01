@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sheet 2: Input and dictionaries</title><style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; line-height: 1.55; color: #1b2735; background: #fff; font-size: 17px; }
+h1 { color: #1b2735; border-bottom: 3px solid #369e77; padding-bottom: 6px; }
+h2 { color: #369e77; margin-top: 2em; }
+h3 { margin-top: 1.6em; }
+hr { border: 0; border-top: 1px solid #dde3e8; margin: 2em 0; }
+code { font-family: Consolas, 'Courier New', monospace; background: #eef7f3; padding: 1px 5px; border-radius: 4px; font-size: 0.95em; }
+.block { position: relative; margin: 12px 0; }
+pre { line-height: 1.4; background: #1b2735; color: #f4f7f9; padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 0; }
+pre code { background: none; color: inherit; padding: 0; font-size: 15px; }
+pre.output { background: #f4f7f9; color: #1b2735; border: 1px solid #dde3e8; }
+button.copy { position: absolute; top: 8px; right: 8px; font: 13px Segoe UI, Arial, sans-serif; padding: 4px 10px; border-radius: 5px; border: 0; background: #61edb8; color: #1b2735; cursor: pointer; }
+table { border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #dde3e8; padding: 6px 10px; text-align: left; }
+th { background: #eef7f3; }
+a { color: #2a7d5e; }
+</style></head><body>
+<h1>Sheet 2: Input and dictionaries</h1>
+<p>Each exercise shows you an idea with an example, then asks you to write your own code. Check your output matches <strong>You should see</strong>. Work in pairs.</p>
+<hr />
+<h2>Part A: Asking the user with <code>input</code></h2>
+<h3>2.1 Your first input</h3>
+<p><code>input()</code> shows a message, waits for the user to type something and press Enter, then gives you what they typed.</p>
+<pre><code class="language-python">colour = input(&quot;What is your favourite colour? &quot;)
+print(f&quot;You like {colour}&quot;)
+</code></pre>
+<p><strong>Your turn.</strong> Ask the user for their name, then say hello to them.</p>
+<p>If you type <code>Ama</code>, you should see:</p>
+<pre class="output"><code>What is your name? Ama
+Hello, Ama!
+</code></pre>
+<hr />
+<h3>2.2 Input is always text</h3>
+<p><code>input()</code> <strong>always</strong> gives you a string, even if the user types a number. To do maths with it, turn it into a number with <code>int()</code> (whole numbers) or <code>float()</code> (decimals).</p>
+<pre><code class="language-python">number = int(input(&quot;Type a number: &quot;))
+print(number * 2)
+</code></pre>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Ask the user their age, then print how old they will be next year.</li>
+<li>Now remove the <code>int( )</code> and run it again. Read the error message. What is it telling you?</li>
+</ol>
+<p>If you type <code>21</code>, you should see:</p>
+<pre class="output"><code>How old are you? 21
+Next year you will be 22
+</code></pre>
+<hr />
+<h3>2.3 Two inputs</h3>
+<p><strong>Your turn.</strong> Ask for two numbers (they can have decimals) and print them added together.</p>
+<p>If you type <code>2.5</code> and <code>4</code>, you should see:</p>
+<pre class="output"><code>First number: 2.5
+Second number: 4
+2.5 + 4.0 = 6.5
+</code></pre>
+<hr />
+<h3>2.4 Input and if</h3>
+<p><strong>Your turn.</strong> Ask for a whole number. Print whether it is even or odd. (Hint: use <code>%</code> from sheet 1.)</p>
+<p>If you type <code>7</code>, you should see:</p>
+<pre class="output"><code>Type a number: 7
+7 is odd
+</code></pre>
+<hr />
+<h2>Part B: Dictionaries</h2>
+<h3>2.5 Making a dictionary</h3>
+<p>A list finds things by <strong>position</strong> (0, 1, 2...). A dictionary finds things by <strong>name</strong>. Each entry is a <strong>key</strong> and a <strong>value</strong>, written <code>key: value</code>, inside curly brackets <code>{ }</code>.</p>
+<pre><code class="language-python">capitals = {&quot;Ghana&quot;: &quot;Accra&quot;, &quot;Nigeria&quot;: &quot;Lagos&quot;, &quot;Togo&quot;: &quot;Lome&quot;}
+print(capitals[&quot;Ghana&quot;])          # Accra
+capitals[&quot;Kenya&quot;] = &quot;Nairobi&quot;     # add a new entry
+capitals[&quot;Nigeria&quot;] = &quot;Abuja&quot;     # change an entry (fix a mistake)
+print(len(capitals))              # 4
+</code></pre>
+<p><strong>Your turn.</strong> Make a dictionary <code>ages = {"Ama": 21, "Kofi": 19, "Yaw": 23}</code>. Then:</p>
+<ol>
+<li>Print Kofi's age.</li>
+<li>Add Esi, who is 20. Print the whole dictionary.</li>
+<li>Ama has had a birthday. Change her age to 22. Print the whole dictionary.</li>
+<li>Print how many people are in the dictionary.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>19
+{'Ama': 21, 'Kofi': 19, 'Yaw': 23, 'Esi': 20}
+{'Ama': 22, 'Kofi': 19, 'Yaw': 23, 'Esi': 20}
+4
+</code></pre>
+<hr />
+<h3>2.6 Looping over a dictionary</h3>
+<p><code>.items()</code> gives you each key and value together.</p>
+<pre><code class="language-python">for country, capital in capitals.items():
+    print(f&quot;The capital of {country} is {capital}&quot;)
+</code></pre>
+<p><strong>Your turn.</strong> Loop over your <code>ages</code> dictionary from 2.5 and print a sentence for each person.</p>
+<p>You should see:</p>
+<pre class="output"><code>Ama is 22 years old
+Kofi is 19 years old
+Yaw is 23 years old
+Esi is 20 years old
+</code></pre>
+<hr />
+<h3>2.7 A price list</h3>
+<p><strong>Your turn.</strong> A shop has this price list in cedis:</p>
+<pre><code class="language-python">prices = {&quot;bread&quot;: 15, &quot;milk&quot;: 12, &quot;eggs&quot;: 40, &quot;rice&quot;: 85}
+</code></pre>
+<ol>
+<li>Print the price of eggs.</li>
+<li>A customer's basket is <code>basket = ["bread", "eggs", "eggs", "rice"]</code>. Loop through the basket, look up each item's price in <code>prices</code>, and add up the total. Print it.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>40
+Total: GHS 180
+</code></pre>
+<hr />
+<h3>2.8 Is it in the dictionary?</h3>
+<p><code>in</code> checks whether a key exists. It gives <code>True</code> or <code>False</code>.</p>
+<pre><code class="language-python">print(&quot;Ghana&quot; in capitals)   # True
+print(&quot;France&quot; in capitals)  # False
+</code></pre>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Print whether <code>"milk"</code> is in <code>prices</code>, then whether <code>"sugar"</code> is.</li>
+<li>Ask the user what they want to buy. If the shop sells it, print the price. If not, print a sorry message.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>True
+False
+</code></pre>
+<p>If you type <code>milk</code>:</p>
+<pre class="output"><code>What do you want to buy? milk
+milk costs GHS 12
+</code></pre>
+<p>If you type <code>sugar</code>:</p>
+<pre class="output"><code>What do you want to buy? sugar
+Sorry, we don't sell sugar
+</code></pre>
+<hr />
+<h3>2.9 Counting with a dictionary</h3>
+<p>Dictionaries are great for counting. For each item, if it's already in the dictionary, add 1. If it isn't, start it at 1.</p>
+<pre><code class="language-python">votes = [&quot;yes&quot;, &quot;no&quot;, &quot;yes&quot;]
+counts = {}
+for vote in votes:
+    if vote in counts:
+        counts[vote] = counts[vote] + 1
+    else:
+        counts[vote] = 1
+print(counts)   # {'yes': 2, 'no': 1}
+</code></pre>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Count each fruit in <code>fruits = ["mango", "banana", "mango", "orange", "banana", "mango"]</code>.</li>
+<li>Count each letter in the word <code>"banana"</code>. (A loop over a string gives you one letter at a time.)</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>{'mango': 3, 'banana': 2, 'orange': 1}
+{'b': 1, 'a': 3, 'n': 2}
+</code></pre>
+<hr />
+<h3>2.10 Challenge: a shop till</h3>
+<p><code>while True:</code> repeats forever, until you use <code>break</code> to stop it.</p>
+<p><strong>Your turn.</strong> Using <code>prices</code> from 2.7, keep asking the user for an item until they type <code>done</code>. Add each item's price to a running total and print it. If the shop doesn't sell the item, say so. At the end, print the amount to pay.</p>
+<p>If you type <code>sugar</code>, <code>bread</code>, <code>rice</code>, then <code>done</code>, you should see:</p>
+<pre class="output"><code>Item (or 'done'): sugar
+Sorry, we don't sell sugar
+Item (or 'done'): bread
+Added bread. Total so far: GHS 15
+Item (or 'done'): rice
+Added rice. Total so far: GHS 100
+Item (or 'done'): done
+Please pay GHS 100
+</code></pre>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var wrap = document.createElement('div'); wrap.className = 'block';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  if (pre.className === 'output') { return; }
+  var b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+  b.onclick = function () {
+    var text = pre.innerText;
+    var done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand('copy'); document.body.removeChild(t); done();
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  };
+  wrap.appendChild(b);
+});
+</script></body></html>

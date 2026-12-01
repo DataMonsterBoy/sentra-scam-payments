@@ -2,6 +2,8 @@
 
 Everything here runs with plain Python. You don't need to install anything else.
 
+**On your laptop**, double-click `README.html` or any `sheet...html` file to read it properly in your browser. The `.md` files look messy in Notepad.
+
 ## How to run Python: IDLE
 
 IDLE comes with Python. On Windows, search the Start menu for **IDLE**.
