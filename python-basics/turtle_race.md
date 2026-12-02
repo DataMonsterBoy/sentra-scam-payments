@@ -257,7 +257,7 @@ Game over. You finish with 220 cedis.
 
 ## Advanced: the class race
 
-Turn your game into a race for the whole class. Five groups each pick a turtle colour, the turtles race five times, and the group with the most wins are the champions.
+Turn your game into a race for the whole class. Five groups each pick a turtle colour, and the turtles keep racing until one group has won 2 races. It's best of 3: the first to 2 wins are the champions.
 
 Save a copy of your game as `class_race.py` and build this in the copy. You don't need the betting from steps 7 and 8, so you can delete it.
 
@@ -270,14 +270,14 @@ Save a copy of your game as `class_race.py` and build this in the copy. You don'
 **Think about it:**
 - You have a colour, and you want to find the group's name. What kind of thing stores "look up one thing by another"?
 - `write` puts text where the turtle is standing. Which turtle should write the names, and where should it stand for each lane?
-- `align="right"` makes text end where the turtle stands, instead of starting there. Why might that help here?
+- Text is written to the **right** of where the turtle stands. Some names are long. Where should the writing start so a long name doesn't go off the screen?
 
 <details><summary>Hint 1</summary>
 Make an empty dictionary, <code>names = {}</code>. Loop over the colours and store each answer with <code>names[colour] = input(...)</code>.
 </details>
 
 <details><summary>Hint 2</summary>
-When you set up each racer, send your finish-line pen to just left of the start, at the same <code>y</code> as the racer, and write the name there.
+When you set up each racer, send your finish-line pen to the left edge of the window, <code>x = -390</code>, at the same <code>y</code> as the racer, and write the name there.
 </details>
 
 **You should see:**
@@ -321,54 +321,51 @@ Inside the loop: clear your writing turtle, write the number, then <code>time.sl
 
 **You should see:** 3, 2, 1, GO! at the top of the window, then the turtles start.
 
-### Step 11: Best of five, with a scoreboard
+### Step 11: First to two wins, with a scoreboard
 
 **Build:**
-1. Run the race **five times**. Before each race, put the turtles back at the start and do the countdown.
-2. After each race, write which group won at the top.
-3. Keep count of each group's wins, and show a scoreboard at the bottom of the screen, like `Lions: 2    Eagles: 1    Stars: 0    Kings: 1    Queens: 1`.
+1. Keep racing until a group has won **2 races**. Before each race, put the turtles back at the start and do the countdown.
+2. After each race, write which group won at the top, like `Stars win race 2!`
+3. Keep count of each group's wins, and show a scoreboard at the bottom of the screen, like `Lions: 1    Eagles: 0    Stars: 1    Kings: 0    Queens: 0`.
 
 **Think about it:**
-- Which part of your code needs to happen five times? What kind of loop runs a fixed number of times?
+- You don't know how many races it will take. It could be 2, or it could be 6. Do you need a `for` loop or a `while` loop?
 - How do you count wins for each colour? (Sheet 2.9 counts things with a dictionary.)
+- How does the program know when to stop racing?
 - The scoreboard changes after every race. How do you build one line of text from all five scores?
 - The top message and the scoreboard change at different times. Can one turtle do both?
 
 <details><summary>Hint 1</summary>
-Put the reset, the countdown and the race inside <code>for race_number in range(1, 6):</code>.
+Before the races, set <code>champion = None</code>. Put the reset, the countdown and the race inside <code>while champion is None:</code>.
 </details>
 
 <details><summary>Hint 2</summary>
-Before the five races, make <code>wins = {}</code> and set every colour to 0. After each race, add 1 to the winner's colour.
+Before the races, make <code>wins = {}</code> and set every colour to 0. After each race, add 1 to the winner's colour. If that colour now has 2 wins, set <code>champion</code> to it.
 </details>
 
 <details><summary>Hint 3</summary>
-Start with <code>scores = ""</code>. Loop over the colours and add each group's name and wins to the end of <code>scores</code>. Use a separate turtle for the scoreboard, so you can clear it without clearing the top message.
+To show the race number, set <code>race_number = 0</code> before the loop and add 1 at the start of each race.
 </details>
 
 <details><summary>Hint 4</summary>
+Start with <code>scores = ""</code>. Loop over the colours and add each group's name and wins to the end of <code>scores</code>. Use a separate turtle for the scoreboard, so you can clear it without clearing the top message.
+</details>
+
+<details><summary>Hint 5</summary>
 Put <code>time.sleep(3)</code> after each race, so everyone can see who won before the next countdown.
 </details>
 
-**You should see:** five races, one after the other, with the scoreboard at the bottom going up after each one.
+**You should see:** races one after the other, with the scoreboard at the bottom going up after each one, until a group has 2 wins.
 
 ### Step 12: The champions
 
-**Build:** after the five races, write the overall winner in big letters, like `Queens are the champions!`
+**Build:** when the racing stops, write the champions in big letters at the top, like `Queens are the champions!`
 
 **Think about it:**
-- How do you find the most wins? (Sheet 1.7 finds the largest number with a loop.)
-- What if two groups have the same number of wins? With five races, that can happen. What should the screen say then?
+- Where in your file does this go: inside the `while` loop, or after it?
+- Could two groups ever finish level? Why not?
 
-<details><summary>Hint 1</summary>
-First find the highest number of wins. Then loop again and make a list of every group that has that many.
-</details>
-
-<details><summary>Hint 2</summary>
-If the list has one name, they're the champions. If it has more, it's a draw. <code>" and ".join(my_list)</code> joins a list of names into one string, with "and" between them.
-</details>
-
-**You should see:** `Queens are the champions!`, or for a draw, `It's a draw between Lions and Eagles!`
+**You should see:** `Queens are the champions!` (with the winning group's name).
 
 ---
 
