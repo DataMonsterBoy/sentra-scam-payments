@@ -3,6 +3,9 @@
 import math
 import turtle
 
+turtle.setup(700, 500)
+turtle.screensize(700, 500)  # so nothing gets cut off
+
 WIDTH = 600
 HEIGHT = 400
 STRIPE = HEIGHT / 3

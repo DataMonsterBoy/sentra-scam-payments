@@ -3,6 +3,9 @@
 
 import turtle
 
+turtle.setup(800, 700)
+turtle.screensize(800, 700)  # so nothing gets cut off
+
 colours = ["red", "gold", "green", "black"]
 
 pen = turtle.Turtle()

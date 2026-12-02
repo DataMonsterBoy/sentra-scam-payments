@@ -12,7 +12,7 @@ Build a game where five turtles race across the screen and you bet cedis on the 
 
 ## The turtle screen
 
-`turtle.setup(800, 500)` makes a window 800 wide and 500 tall. Positions are `(x, y)`:
+`turtle.setup(800, 500)` makes a window 800 wide and 500 tall. Always add `turtle.screensize(800, 500)` straight after it. Without it, some laptops cut off the edges of your drawing. Positions are `(x, y)`:
 
 - `(0, 0)` is the **middle** of the window.
 - `x` goes from -400 on the **left** to 400 on the **right**.
@@ -32,6 +32,7 @@ Our race starts at `x = -300` and finishes at `x = 300`.
 import turtle
 
 turtle.setup(800, 500)        # make the window
+turtle.screensize(800, 500)   # make the drawing area the same size, so nothing gets cut off
 bob = turtle.Turtle()         # make a new turtle called bob
 bob.shape("turtle")           # make it look like a turtle
 bob.color("blue")             # make it blue
@@ -277,7 +278,7 @@ Make an empty dictionary, <code>names = {}</code>. Loop over the colours and sto
 </details>
 
 <details><summary>Hint 2</summary>
-When you set up each racer, send your finish-line pen to the left edge of the window, <code>x = -390</code>, at the same <code>y</code> as the racer, and write the name there.
+When you set up each racer, send your finish-line pen to the left edge of the window, <code>x = -380</code>, at the same <code>y</code> as the racer, and write the name there.
 </details>
 
 **You should see:**

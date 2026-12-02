@@ -27,7 +27,7 @@ a { color: #2a7d5e; }
 <li>Keep <code>turtle.done()</code> as the <strong>last line</strong> of your file. It keeps the window open.</li>
 </ul>
 <h2>The turtle screen</h2>
-<p><code>turtle.setup(800, 500)</code> makes a window 800 wide and 500 tall. Positions are <code>(x, y)</code>:</p>
+<p><code>turtle.setup(800, 500)</code> makes a window 800 wide and 500 tall. Always add <code>turtle.screensize(800, 500)</code> straight after it. Without it, some laptops cut off the edges of your drawing. Positions are <code>(x, y)</code>:</p>
 <ul>
 <li><code>(0, 0)</code> is the <strong>middle</strong> of the window.</li>
 <li><code>x</code> goes from -400 on the <strong>left</strong> to 400 on the <strong>right</strong>.</li>
@@ -41,6 +41,7 @@ a { color: #2a7d5e; }
 <pre><code class="language-python">import turtle
 
 turtle.setup(800, 500)        # make the window
+turtle.screensize(800, 500)   # make the drawing area the same size, so nothing gets cut off
 bob = turtle.Turtle()         # make a new turtle called bob
 bob.shape(&quot;turtle&quot;)           # make it look like a turtle
 bob.color(&quot;blue&quot;)             # make it blue
@@ -237,7 +238,7 @@ Make an empty dictionary, <code>names = {}</code>. Loop over the colours and sto
 </details>
 
 <details><summary>Hint 2</summary>
-When you set up each racer, send your finish-line pen to the left edge of the window, <code>x = -390</code>, at the same <code>y</code> as the racer, and write the name there.
+When you set up each racer, send your finish-line pen to the left edge of the window, <code>x = -380</code>, at the same <code>y</code> as the racer, and write the name there.
 </details>
 
 <p><strong>You should see:</strong></p>
