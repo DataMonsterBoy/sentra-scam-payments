@@ -255,13 +255,127 @@ Game over. You finish with 220 cedis.
 
 ---
 
+## Advanced: the class race
+
+Turn your game into a race for the whole class. Five groups each pick a turtle colour, the turtles race five times, and the group with the most wins are the champions.
+
+Save a copy of your game as `class_race.py` and build this in the copy. You don't need the betting from steps 7 and 8, so you can delete it.
+
+### Step 9: Group names
+
+**Build:** before the window opens, ask which group is each colour. Write each group's name on the screen, next to its turtle's lane.
+
+**New tools:** nothing new. You need a dictionary from sheet 2.
+
+**Think about it:**
+- You have a colour, and you want to find the group's name. What kind of thing stores "look up one thing by another"?
+- `write` puts text where the turtle is standing. Which turtle should write the names, and where should it stand for each lane?
+- `align="right"` makes text end where the turtle stands, instead of starting there. Why might that help here?
+
+<details><summary>Hint 1</summary>
+Make an empty dictionary, <code>names = {}</code>. Loop over the colours and store each answer with <code>names[colour] = input(...)</code>.
+</details>
+
+<details><summary>Hint 2</summary>
+When you set up each racer, send your finish-line pen to just left of the start, at the same <code>y</code> as the racer, and write the name there.
+</details>
+
+**You should see:**
+
+```
+Which group is red? Lions
+Which group is gold? Eagles
+Which group is green? Stars
+Which group is blue? Kings
+Which group is purple? Queens
+```
+
+Then each name appears next to its lane.
+
+### Step 10: Countdown
+
+**Build:** before the race starts, show `3`, then `2`, then `1`, then `GO!` in big letters at the top, one second apart.
+
+**New tools:**
+
+```python
+import time
+
+time.sleep(1)                 # wait for 1 second
+
+for number in range(10, 0, -2):
+    print(number)             # 10, 8, 6, 4, 2: the third number is the step
+```
+
+**Think about it:**
+- How do you make `range` count **down** from 3 to 1?
+- If you write `3`, then write `2`, they'll be on top of each other. What do you need to do in between?
+
+<details><summary>Hint 1</summary>
+<code>range(3, 0, -1)</code> gives 3, 2, 1.
+</details>
+
+<details><summary>Hint 2</summary>
+Inside the loop: clear your writing turtle, write the number, then <code>time.sleep(1)</code>.
+</details>
+
+**You should see:** 3, 2, 1, GO! at the top of the window, then the turtles start.
+
+### Step 11: Best of five, with a scoreboard
+
+**Build:**
+1. Run the race **five times**. Before each race, put the turtles back at the start and do the countdown.
+2. After each race, write which group won at the top.
+3. Keep count of each group's wins, and show a scoreboard at the bottom of the screen, like `Lions: 2    Eagles: 1    Stars: 0    Kings: 1    Queens: 1`.
+
+**Think about it:**
+- Which part of your code needs to happen five times? What kind of loop runs a fixed number of times?
+- How do you count wins for each colour? (Sheet 2.9 counts things with a dictionary.)
+- The scoreboard changes after every race. How do you build one line of text from all five scores?
+- The top message and the scoreboard change at different times. Can one turtle do both?
+
+<details><summary>Hint 1</summary>
+Put the reset, the countdown and the race inside <code>for race_number in range(1, 6):</code>.
+</details>
+
+<details><summary>Hint 2</summary>
+Before the five races, make <code>wins = {}</code> and set every colour to 0. After each race, add 1 to the winner's colour.
+</details>
+
+<details><summary>Hint 3</summary>
+Start with <code>scores = ""</code>. Loop over the colours and add each group's name and wins to the end of <code>scores</code>. Use a separate turtle for the scoreboard, so you can clear it without clearing the top message.
+</details>
+
+<details><summary>Hint 4</summary>
+Put <code>time.sleep(3)</code> after each race, so everyone can see who won before the next countdown.
+</details>
+
+**You should see:** five races, one after the other, with the scoreboard at the bottom going up after each one.
+
+### Step 12: The champions
+
+**Build:** after the five races, write the overall winner in big letters, like `Queens are the champions!`
+
+**Think about it:**
+- How do you find the most wins? (Sheet 1.7 finds the largest number with a loop.)
+- What if two groups have the same number of wins? With five races, that can happen. What should the screen say then?
+
+<details><summary>Hint 1</summary>
+First find the highest number of wins. Then loop again and make a list of every group that has that many.
+</details>
+
+<details><summary>Hint 2</summary>
+If the list has one name, they're the champions. If it has more, it's a draw. <code>" and ".join(my_list)</code> joins a list of names into one string, with "and" between them.
+</details>
+
+**You should see:** `Queens are the champions!`, or for a draw, `It's a draw between Lions and Eagles!`
+
+---
+
 ## Your twist
 
 Your game works. Now make it yours. Pick ideas from this list, or invent your own:
 
-- **Names.** Give each turtle a name, like "Kofi the Quick". (Hint: a dictionary from colour to name.)
-- **Scoreboard.** Count how many races each turtle has won, and print the table after every race. (Hint: a dictionary from colour to wins.)
-- **Countdown.** Show 3, 2, 1, GO! on the screen before the race. (Hint: `import time` and `time.sleep(1)` waits one second.)
 - **Lanes.** Draw a line between each lane.
 - **Background.** `turtle.bgcolor("lightgreen")` changes the background colour.
 - **Bigger turtles.** `racer.shapesize(2)` makes a turtle twice as big.
