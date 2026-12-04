@@ -24,7 +24,7 @@ def say(text):
 name = input("What is your name? ")
 say(f"Hello {name}! Welcome to the Python course.")
 
-while True:
+for i in range(100):
     words = input("What should I say? (type quit to stop) ")
     if words == "quit":
         say("Goodbye!")

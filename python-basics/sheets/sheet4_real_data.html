@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sheet 4: Real data</title><style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; line-height: 1.55; color: #1b2735; background: #fff; font-size: 17px; }
+h1 { color: #1b2735; border-bottom: 3px solid #369e77; padding-bottom: 6px; }
+h2 { color: #369e77; margin-top: 2em; }
+h3 { margin-top: 1.6em; }
+hr { border: 0; border-top: 1px solid #dde3e8; margin: 2em 0; }
+code { font-family: Consolas, 'Courier New', monospace; background: #eef7f3; padding: 1px 5px; border-radius: 4px; font-size: 0.95em; }
+.block { position: relative; margin: 12px 0; }
+pre { line-height: 1.4; background: #1b2735; color: #f4f7f9; padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 0; }
+pre code { background: none; color: inherit; padding: 0; font-size: 15px; }
+pre.output { background: #f4f7f9; color: #1b2735; border: 1px solid #dde3e8; }
+button.copy { position: absolute; top: 8px; right: 8px; font: 13px Segoe UI, Arial, sans-serif; padding: 4px 10px; border-radius: 5px; border: 0; background: #61edb8; color: #1b2735; cursor: pointer; }
+table { border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #dde3e8; padding: 6px 10px; text-align: left; }
+th { background: #eef7f3; }
+a { color: #2a7d5e; }
+</style></head><body>
+<h1>Sheet 4: Real data</h1>
+<p>You'll use Python on a real-looking file of <strong>731 scam reports</strong>. Each report is a customer telling the bank that they've lost money to a scam.</p>
+<p>Check your output matches <strong>You should see</strong>. Work in pairs, but type the code yourself.</p>
+<h2>Before you start</h2>
+<ol>
+<li>Make a new folder, for example <code>data_work</code>.</li>
+<li>Put <code>fraud_reports.csv</code> in that folder.</li>
+<li>In IDLE: File → New File, then save it <strong>in the same folder</strong> as <code>reports.py</code>.</li>
+<li>Put all your code for this sheet in that one file. Press <strong>F5</strong> to run it.</li>
+</ol>
+<p>If you see <code>FileNotFoundError</code>, your <code>.py</code> file and the CSV are not in the same folder.</p>
+<p><strong>Never print the whole file.</strong> It has 731 rows. Print a few at a time.</p>
+<h2>The columns</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>report_id</code></td>
+<td>The report's ID, like <code>R000001</code></td>
+</tr>
+<tr>
+<td><code>customer_id</code></td>
+<td>The customer who lost money</td>
+</tr>
+<tr>
+<td><code>reported_at</code></td>
+<td>Date and time of the report</td>
+</tr>
+<tr>
+<td><code>reported_via</code></td>
+<td>How it was reported: <code>call_centre</code>, <code>branch</code>, <code>app</code> or <code>internal_review</code> (the bank found it itself)</td>
+</tr>
+<tr>
+<td><code>reported_by</code></td>
+<td>Who reported it: <code>customer</code>, <code>family_member</code>, <code>fraud_team</code> or <code>other</code></td>
+</tr>
+<tr>
+<td><code>reported_category</code></td>
+<td>The type of scam, typed in by a member of staff</td>
+</tr>
+<tr>
+<td><code>claimed_amount_ghs</code></td>
+<td>How much money the customer says they lost, in cedis</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>What happened, in words</td>
+</tr>
+<tr>
+<td><code>case_status</code></td>
+<td>What happened to the case: <code>open</code>, <code>closed_confirmed</code> (it was a scam), <code>closed_rejected</code> (it wasn't), <code>closed_insufficient_info</code> (not enough information)</td>
+</tr>
+<tr>
+<td><code>amount_recovered_ghs</code></td>
+<td>How much money the customer got back</td>
+</tr>
+<tr>
+<td><code>closed_at</code></td>
+<td>When the case was closed (blank if still open)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4.1 Reading the file</h2>
+<p>The <code>csv</code> module comes with Python. <code>csv.DictReader</code> turns each line of the file into a dictionary, and <code>list()</code> puts them all in one list.</p>
+<p><strong>Your turn.</strong> Type this at the top of your file and run it.</p>
+<pre><code class="language-python">import csv
+
+f = open(&quot;fraud_reports.csv&quot;)
+rows = list(csv.DictReader(f))
+f.close()
+
+print(len(rows))
+</code></pre>
+<p>You should see:</p>
+<pre class="output"><code>731
+</code></pre>
+<p>Keep these lines at the top of your file. Every exercise below uses <code>rows</code>.</p>
+<hr />
+<h2>4.2 One row is a dictionary</h2>
+<p>Each row is a dictionary. The column names are the keys.</p>
+<pre><code class="language-python">first = rows[0]
+print(first[&quot;reported_by&quot;])   # customer
+</code></pre>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Print the <code>report_id</code>, <code>reported_via</code> and <code>claimed_amount_ghs</code> of the <strong>first</strong> report, on one line.</li>
+<li>Do the same for the <strong>last</strong> report. (Remember <code>[-1]</code> from sheet 1.)</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>R000001 call_centre 1650.0
+R000731 call_centre 8055.0
+</code></pre>
+<hr />
+<h2>4.3 Looping over rows</h2>
+<p><code>rows[:5]</code> is the first 5 rows.</p>
+<p><strong>Your turn.</strong> Loop over the first 5 rows. Print the date and the claimed amount of each.</p>
+<p>You should see:</p>
+<pre class="output"><code>2025-01-09 06:21:05 1650.0
+2025-01-09 16:24:55 900.0
+2025-01-11 10:58:31 400.0
+2025-01-11 15:02:25 900.0
+2025-01-15 16:17:26 34.0
+</code></pre>
+<hr />
+<h2>4.4 Counting with if</h2>
+<p>This counts the reports made by customers:</p>
+<pre><code class="language-python">count = 0
+for row in rows:
+    if row[&quot;reported_by&quot;] == &quot;customer&quot;:
+        count = count + 1
+print(count)   # 654
+</code></pre>
+<p><strong>Your turn.</strong> Count how many reports came in at a <strong>branch</strong>. Then count how many came through the <strong>app</strong>.</p>
+<p>You should see:</p>
+<pre class="output"><code>Branch: 182
+App: 166
+</code></pre>
+<hr />
+<h2>4.5 Counting everything with a dictionary</h2>
+<p>Counting one value at a time is slow. Use a dictionary to count every value at once, like sheet 2, exercise 2.9.</p>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Count the reports for every value of <code>reported_via</code>. Print the dictionary.</li>
+<li>Do the same for <code>case_status</code>.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>{'call_centre': 352, 'branch': 182, 'app': 166, 'internal_review': 31}
+{'closed_confirmed': 496, 'closed_insufficient_info': 61, 'closed_rejected': 99, 'open': 75}
+</code></pre>
+<details><summary>Hint for 4.5</summary>
+
+Start with `counts = {}`. Inside the loop, set `via = row["reported_via"]`. If `via` is already in `counts`, add 1. If not, set it to 1.
+
+</details>
+
+<hr />
+<h2>4.6 Numbers in a CSV are text</h2>
+<p>Everything you read from a CSV is <strong>text</strong>, just like <code>input()</code>. To do maths, use <code>float()</code>.</p>
+<pre><code class="language-python">amount = float(rows[0][&quot;claimed_amount_ghs&quot;])
+print(amount * 2)   # 3300.0
+</code></pre>
+<p><strong>Your turn.</strong></p>
+<ol>
+<li>Add up <code>claimed_amount_ghs</code> for every report. Print the total, rounded with <code>round()</code>.</li>
+<li>Add up <code>amount_recovered_ghs</code> the same way.</li>
+<li>Print what percentage of the money was given back: <code>given back / lost * 100</code>, rounded to 1 decimal place.</li>
+</ol>
+<p>You should see:</p>
+<pre class="output"><code>Total lost: GHS 2255886
+Total given back: GHS 150746
+Percent given back: 6.7
+</code></pre>
+<details><summary>Hint for 4.6</summary>
+
+`round(6.6823, 1)` gives `6.7`. Start with `total = 0`, then inside the loop: `total = total + float(row["claimed_amount_ghs"])`.
+
+</details>
+
+<hr />
+<h2>4.7 Average</h2>
+<p><strong>Your turn.</strong> Use your total from 4.6 and <code>len(rows)</code> to print the average claim, rounded to a whole number.</p>
+<p>You should see:</p>
+<pre class="output"><code>Average claim: GHS 3086
+</code></pre>
+<hr />
+<h2>4.8 Biggest and smallest</h2>
+<p><strong>Your turn.</strong> Find the report with the <strong>biggest</strong> claim and the report with the <strong>smallest</strong> claim. For each one, print the amount, the report ID and the notes.</p>
+<p>You should see:</p>
+<pre class="output"><code>Biggest: 58309.0 R000198
+Raised by fraud operations after reviewing a warned payment. Customer was told his account needed upgrading before withdrawal. Paid multiple times.
+Smallest: 18.0 R000685
+Customer unhappy with service received from a contractor. Not a scam.
+</code></pre>
+<details><summary>Hint for 4.8</summary>
+
+Like sheet 1, exercise 1.7, but keep the whole row, not just the number. Start with `biggest = rows[0]`. In the loop, if this row's amount is bigger than `biggest`'s amount, set `biggest = row`. Remember `float()` on both amounts.
+
+</details>
+
+<hr />
+<h2>4.9 Counting big claims</h2>
+<p><strong>Your turn.</strong> Count how many reports claim <strong>more than</strong> GHS 10,000.</p>
+<p>You should see:</p>
+<pre class="output"><code>Claims over GHS 10,000: 52
+</code></pre>
+<hr />
+<h2>4.10 Slicing text</h2>
+<p>You can slice text like a list. <code>[:4]</code> takes the first 4 characters.</p>
+<pre><code class="language-python">date = &quot;2025-01-09 06:21:05&quot;
+print(date[:4])    # 2025
+print(date[5:7])   # 01
+</code></pre>
+<p><strong>Your turn.</strong> Count the reports in each <strong>year</strong>. Print the dictionary.</p>
+<p>You should see:</p>
+<pre class="output"><code>{'2025': 467, '2026': 264}
+</code></pre>
+<hr />
+<h2>4.11 Messy data</h2>
+<p><strong>Your turn.</strong> Count the reports for every value of <code>reported_category</code>, like 4.5. Print how many different values there are, then each value and its count.</p>
+<p>You should see <code>31</code> on the first line, then a long list. Look at it closely: <code>Purchase scam</code>, <code>purchase scam</code>, <code>PURCHASE</code> and <code>purchase_scam</code> are the same type of scam, typed by different people. Some are blank.</p>
+<p><strong>Real data is messy.</strong> Cleaning it is a big part of a data analyst's job.</p>
+<hr />
+<h2>4.12 Challenge: cleaning the data</h2>
+<p><strong>Your turn.</strong> Write a function <code>clean(category)</code> that:</p>
+<ol>
+<li>changes the text to lower case</li>
+<li>replaces <code>_</code> with a space (use <code>.replace("_", " ")</code>)</li>
+<li>returns <code>"unknown"</code> if the text is blank</li>
+<li>uses this dictionary to fix the short names:</li>
+</ol>
+<pre><code class="language-python">fixes = {
+    &quot;purchase&quot;: &quot;purchase scam&quot;,
+    &quot;others&quot;: &quot;other&quot;,
+    &quot;investment&quot;: &quot;investment scam&quot;,
+    &quot;momo reversal&quot;: &quot;momo reversal scam&quot;,
+    &quot;crypto&quot;: &quot;crypto scam&quot;,
+    &quot;romance&quot;: &quot;romance scam&quot;,
+}
+</code></pre>
+<p>Test it with <code>print(clean("PURCHASE_SCAM"))</code>, <code>print(clean(""))</code> and <code>print(clean("Purchase"))</code>. Then repeat 4.11 using <code>clean(row["reported_category"])</code>.</p>
+<p>You should see:</p>
+<pre class="output"><code>purchase scam
+unknown
+purchase scam
+10
+223 purchase scam
+92 unknown
+68 momo reversal scam
+150 other
+61 impersonation
+41 online shopping
+60 investment scam
+8 crypto scam
+24 romance scam
+4 wrong transfer
+</code></pre>
+<p>From 31 messy types down to 10 clean ones.</p>
+<details><summary>Hint for 4.12</summary>
+
+After the lower case, replace and blank steps: `if category in fixes:` then `category = fixes[category]`. Return `category` at the end.
+
+</details>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var wrap = document.createElement('div'); wrap.className = 'block';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  if (pre.className === 'output') { return; }
+  var b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+  b.onclick = function () {
+    var text = pre.innerText;
+    var done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand('copy'); document.body.removeChild(t); done();
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  };
+  wrap.appendChild(b);
+});
+</script></body></html>

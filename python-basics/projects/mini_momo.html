@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project: build your own Mini MoMo</title><style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; line-height: 1.55; color: #1b2735; background: #fff; font-size: 17px; }
+h1 { color: #1b2735; border-bottom: 3px solid #369e77; padding-bottom: 6px; }
+h2 { color: #369e77; margin-top: 2em; }
+h3 { margin-top: 1.6em; }
+hr { border: 0; border-top: 1px solid #dde3e8; margin: 2em 0; }
+code { font-family: Consolas, 'Courier New', monospace; background: #eef7f3; padding: 1px 5px; border-radius: 4px; font-size: 0.95em; }
+.block { position: relative; margin: 12px 0; }
+pre { line-height: 1.4; background: #1b2735; color: #f4f7f9; padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 0; }
+pre code { background: none; color: inherit; padding: 0; font-size: 15px; }
+pre.output { background: #f4f7f9; color: #1b2735; border: 1px solid #dde3e8; }
+button.copy { position: absolute; top: 8px; right: 8px; font: 13px Segoe UI, Arial, sans-serif; padding: 4px 10px; border-radius: 5px; border: 0; background: #61edb8; color: #1b2735; cursor: pointer; }
+table { border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #dde3e8; padding: 6px 10px; text-align: left; }
+th { background: #eef7f3; }
+a { color: #2a7d5e; }
+</style></head><body>
+<h1>Project: build your own Mini MoMo</h1>
+<p>Build it step by step. Get each step working before you start the next one. <code>demos/04_mini_momo.py</code> is one finished version, but try not to look until you're stuck.</p>
+<ol>
+<li><strong>Balance.</strong> Make a <code>balance</code> variable and print it nicely.</li>
+<li><strong>Send money.</strong> Ask who to send to and how much. Take it off the balance and print a receipt.</li>
+<li><strong>Not enough money.</strong> If the amount is bigger than the balance, say so and don't send it.</li>
+<li><strong>Menu.</strong> Use a <code>while True:</code> loop to show "1. Check balance, 2. Send money, 3. Exit" until the user picks 3.</li>
+<li><strong>Scam check.</strong> Show a warning if the amount is GHS 5,000 or more. Ask "Are you sure?" and cancel if they say no.</li>
+<li><strong>New payees.</strong> Keep a list of names you've paid. Warn if the name is new and the amount is GHS 1,000 or more.</li>
+<li><strong>Statement.</strong> Save every payment to a file. When the app starts, read the file so it remembers who you've paid.</li>
+</ol>
+<p><strong>Ideas for more:</strong> a PIN to log in, a daily limit, a "show my statement" option, your own scam rules. Look at the Sentra data for ideas: what do scam payments have in common?</p>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var wrap = document.createElement('div'); wrap.className = 'block';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  if (pre.className === 'output') { return; }
+  var b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+  b.onclick = function () {
+    var text = pre.innerText;
+    var done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand('copy'); document.body.removeChild(t); done();
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  };
+  wrap.appendChild(b);
+});
+</script></body></html>

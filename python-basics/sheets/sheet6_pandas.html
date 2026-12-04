@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sheet 6: pandas</title><style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; line-height: 1.55; color: #1b2735; background: #fff; font-size: 17px; }
+h1 { color: #1b2735; border-bottom: 3px solid #369e77; padding-bottom: 6px; }
+h2 { color: #369e77; margin-top: 2em; }
+h3 { margin-top: 1.6em; }
+hr { border: 0; border-top: 1px solid #dde3e8; margin: 2em 0; }
+code { font-family: Consolas, 'Courier New', monospace; background: #eef7f3; padding: 1px 5px; border-radius: 4px; font-size: 0.95em; }
+.block { position: relative; margin: 12px 0; }
+pre { line-height: 1.4; background: #1b2735; color: #f4f7f9; padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 0; }
+pre code { background: none; color: inherit; padding: 0; font-size: 15px; }
+pre.output { background: #f4f7f9; color: #1b2735; border: 1px solid #dde3e8; }
+button.copy { position: absolute; top: 8px; right: 8px; font: 13px Segoe UI, Arial, sans-serif; padding: 4px 10px; border-radius: 5px; border: 0; background: #61edb8; color: #1b2735; cursor: pointer; }
+table { border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid #dde3e8; padding: 6px 10px; text-align: left; }
+th { background: #eef7f3; }
+a { color: #2a7d5e; }
+</style></head><body>
+<h1>Sheet 6: pandas</h1>
+<p>Use pandas to answer questions about the 731 scam reports in <code>fraud_reports.csv</code>. The columns are the same as in sheet 4.</p>
+<p>Start with <strong>Level 1</strong>. Go on to the next level when you've finished. Write each answer down in a sentence, with the numbers.</p>
+<h2>Before you start</h2>
+<ul>
+<li><strong>Jupyter:</strong> the last line of each cell shows its answer.</li>
+<li><strong>IDLE:</strong> put <code>print( )</code> around everything you want to see, for example <code>print(df.head())</code>.</li>
+<li>If you see <code>np.float64(1000.0)</code>, that's just the number 1000.0. Put <code>print( )</code> or <code>round( )</code> around it to tidy it up.</li>
+</ul>
+<hr />
+<h2>Your tools</h2>
+<p>The examples use different columns from the questions, so you'll have to think about which column you need.</p>
+<h3>Load the table</h3>
+<pre><code class="language-python">import pandas as pd
+
+df = pd.read_csv(&quot;fraud_reports.csv&quot;)
+df.head()      # the first 5 rows
+df.head(10)    # the first 10 rows
+</code></pre>
+<h3>How big is it?</h3>
+<pre><code class="language-python">len(df)        # number of rows
+df.shape       # (rows, columns)
+df.columns     # the column names
+</code></pre>
+<h3>Pick columns</h3>
+<pre><code class="language-python">df[&quot;notes&quot;]                          # one column: one pair of brackets
+df[[&quot;report_id&quot;, &quot;case_status&quot;]]     # several columns: two pairs of brackets
+</code></pre>
+<h3>Summarise a number column</h3>
+<pre><code class="language-python">df[&quot;amount_recovered_ghs&quot;].sum()      # add up
+df[&quot;amount_recovered_ghs&quot;].mean()     # average
+df[&quot;amount_recovered_ghs&quot;].median()   # middle value
+df[&quot;amount_recovered_ghs&quot;].max()      # biggest
+df[&quot;amount_recovered_ghs&quot;].min()      # smallest
+round(df[&quot;amount_recovered_ghs&quot;].mean())   # average, rounded
+</code></pre>
+<h3>Count each value</h3>
+<pre><code class="language-python">df[&quot;reported_by&quot;].value_counts()
+</code></pre>
+<h3>Sort</h3>
+<pre><code class="language-python">df.sort_values(&quot;amount_recovered_ghs&quot;, ascending=False)   # biggest first
+</code></pre>
+<h3>Tidy up text</h3>
+<pre><code class="language-python">df[&quot;reported_category&quot;].str.lower()
+</code></pre>
+<h3>Charts</h3>
+<pre><code class="language-python">df[&quot;reported_by&quot;].value_counts().plot(kind=&quot;bar&quot;, title=&quot;Who reports scams&quot;)
+</code></pre>
+<p><strong>In IDLE</strong>, add <code>import matplotlib.pyplot as plt</code> at the top and <code>plt.show()</code> after each chart.</p>
+<hr />
+<h2>Level 1</h2>
+<p><strong>1.</strong> How many reports are there, and how many columns?</p>
+<p><strong>2.</strong> What's the <strong>average</strong> claim (<code>claimed_amount_ghs</code>), rounded to a whole number?</p>
+<p><strong>3.</strong> What are the <strong>biggest</strong> and <strong>smallest</strong> claims?</p>
+<p><strong>4.</strong> How much money was <strong>lost</strong> in total? How much was <strong>given back</strong> in total?</p>
+<p><strong>5.</strong> What's the <strong>median</strong> claim? Why is it so different from the average?</p>
+<hr />
+<h2>Level 2</h2>
+<p><strong>6.</strong> What's the most common way to report a scam (<code>reported_via</code>)?</p>
+<p><strong>7.</strong> How many cases are still <strong>open</strong>?</p>
+<p><strong>8.</strong> What's the most common type of scam? Answer it twice: once with <code>reported_category</code> as it is, then again after <code>.str.lower()</code>. Why did the number change?</p>
+<p><strong>9.</strong> Show the <strong>5 biggest</strong> claims, with only these columns: <code>report_id</code>, <code>claimed_amount_ghs</code> and <code>reported_category</code>.</p>
+<details><summary>Hint for question 9</summary>
+
+Sort first, then pick the columns, then `.head()`. You can put them all on one line: `df.sort_values(...)[[...]].head()`.
+
+</details>
+
+<hr />
+<h2>Level 3: Filtering</h2>
+<p>Filtering keeps only the rows you want. It takes two steps.</p>
+<p><strong>Step 1.</strong> Ask a question of every row. You get <code>True</code> or <code>False</code> for each one:</p>
+<pre><code class="language-python">df[&quot;amount_recovered_ghs&quot;] &gt; 0
+</code></pre>
+<p><strong>Step 2.</strong> Put the question inside <code>df[ ]</code>. pandas keeps only the <code>True</code> rows, and gives you a new, smaller table:</p>
+<pre><code class="language-python">got_money = df[df[&quot;amount_recovered_ghs&quot;] &gt; 0]
+len(got_money)
+</code></pre>
+<p>For text, use <code>==</code> (two equals signs), and match the text exactly:</p>
+<pre><code class="language-python">by_branch = df[df[&quot;reported_via&quot;] == &quot;branch&quot;]
+by_branch[&quot;amount_recovered_ghs&quot;].sum()
+</code></pre>
+<p>Every tool you know works on the new table.</p>
+<p><strong>10.</strong> How many claims are <strong>over GHS 10,000</strong>?</p>
+<p><strong>11.</strong> What's the <strong>average claim</strong> for confirmed scams only (<code>case_status</code> is <code>closed_confirmed</code>)?</p>
+<p><strong>12.</strong> What's the <strong>biggest</strong> claim reported by a family member (<code>reported_by</code> is <code>family_member</code>)?</p>
+<p><strong>13.</strong> What's the <strong>average</strong> claim when the fraud team reports it (<code>fraud_team</code>)? Compare it with your answer to question 2. Why might it be so different?</p>
+<details><summary>Hint for question 13</summary>
+
+Filter first and store it: `team = df[df["reported_by"] == "fraud_team"]`. Then find the average of the claims in `team`.
+
+</details>
+
+<p><strong>14.</strong> How much money was <strong>given back</strong> on rejected cases (<code>closed_rejected</code>)?</p>
+<p><strong>15.</strong> How many reports got <strong>any</strong> money back?</p>
+<p><strong>16.</strong> Among reports made through the <strong>app</strong>, what's the most common type of scam? (Use <code>.str.lower()</code>.)</p>
+<details><summary>Hint for question 16</summary>
+
+Filter to the app reports first. Then use `.str.lower().value_counts()` on the category column of the new table.
+
+</details>
+
+<p><strong>17.</strong> <strong>Stretch:</strong> how many reports were made through the app <strong>and</strong> claim more than GHS 5,000?</p>
+<details><summary>Hint for question 17</summary>
+
+`&` means "and". Each question needs its own round brackets: `df[(question 1) & (question 2)]`.
+
+</details>
+
+<hr />
+<h2>Charts</h2>
+<p>Make these charts:</p>
+<p><strong>18.</strong> A bar chart of how scams get reported (<code>reported_via</code>).</p>
+<p><strong>19.</strong> A chart of what happened to the cases (<code>case_status</code>). Try <code>kind="barh"</code> for bars that go sideways.</p>
+<p><strong>20.</strong> A chart of the scam types, after <code>.str.lower()</code>. Which bars should really be one bar?</p>
+<p><strong>21.</strong> A histogram of the claims: <code>df["claimed_amount_ghs"].plot(kind="hist", bins=30)</code>. How does it help explain question 5?</p>
+<p><strong>22.</strong> <strong>Stretch:</strong> a chart of the scam types for <strong>app reports only</strong>.</p>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var wrap = document.createElement('div'); wrap.className = 'block';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  if (pre.className === 'output') { return; }
+  var b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+  b.onclick = function () {
+    var text = pre.innerText;
+    var done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand('copy'); document.body.removeChild(t); done();
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  };
+  wrap.appendChild(b);
+});
+</script></body></html>

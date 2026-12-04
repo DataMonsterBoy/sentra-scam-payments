@@ -1,8 +1,18 @@
 # Python basics
 
-Everything here runs with plain Python. You don't need to install anything else.
+The course material for learning Python, from your first line of code to analysing the scam reports with pandas.
 
-**On your laptop**, double-click `README.html` or any `sheet...html` file to read it properly in your browser. The `.md` files look messy in Notepad.
+**On your laptop**, double-click `README.html` or any `.html` file to read it properly in your browser. The `.md` files look messy in Notepad.
+
+## What's in each folder
+
+| Folder | What's in it |
+|---|---|
+| `sheets/` | The exercise sheets, the cheat sheet, and `fraud_reports.csv` for sheets 4 to 6 |
+| `notebooks/` | The Jupyter notebooks from each day of class |
+| `projects/` | Bigger projects: the turtle race and Mini MoMo |
+| `demos/` | Short programs to run and play with |
+| `print/` | PDFs of the sheets, ready to print |
 
 ## How to run Python: IDLE
 
@@ -11,19 +21,7 @@ IDLE comes with Python. On Windows, search the Start menu for **IDLE**.
 - **The shell** (the window that opens first): type a line, press Enter, and it runs straight away. Good for trying things.
 - **A file**: File → New File, type your code, save it, then press **F5** to run it. Use this for anything longer than a few lines.
 
-To copy code from this page, hover over a code box and click the copy button in its top-right corner.
-
-## Demos
-
-| File | What it does |
-|---|---|
-| `01_spiral.py` | Draws a spiral in the colours of the Ghana flag |
-| `02_ghana_flag.py` | Draws the flag of Ghana |
-| `03_million_payments.py` | Reads all 1.17 million Sentra payments in a few seconds. Needs `sentra_data.zip` in the same folder, or one folder up |
-| `04_mini_momo.py` | A tiny mobile money app with a scam check. You'll build your own by the end of the week |
-| `05_talking_laptop.py` | Makes your laptop talk. Type something and it says it out loud |
-
-To get a file: open it on GitHub, click the download button ("Download raw file"), then open it in IDLE and press F5.
+To copy code from a `.html` page, hover over a code box and click the copy button in its top-right corner.
 
 ## Errors are normal
 
@@ -31,36 +29,49 @@ Every programmer sees red error messages every day. Read the last line: it tells
 
 ---
 
-## Day 1 notebook
-
-[day1_notebook.ipynb](day1_notebook.ipynb): the code from the first class. Open it in Jupyter, or read it on GitHub.
-
 ## Exercise sheets
 
 Do them in order. Each exercise explains one idea, gives an example, then asks you to write your own code. Check your output against **You should see**.
 
 | Sheet | Covers |
 |---|---|
-| [Sheet 1: Recap](sheet1_recap.md) | Maths, types, strings, lists, loops, if |
-| [Sheet 2: Input and dictionaries](sheet2_input_and_dictionaries.md) | Asking the user for input, storing things by name, counting |
-| [Sheet 3: Functions](sheet3_functions.md) | Writing your own functions |
+| [Cheat sheet](sheets/cheatsheet.md) | One page of Python to keep next to you |
+| [Sheet 1: Recap](sheets/sheet1_recap.md) | Maths, types, strings, lists, loops, if |
+| [Sheet 2: Input and dictionaries](sheets/sheet2_input_and_dictionaries.md) | Asking the user for input, storing things by name, counting |
+| [Sheet 3: Functions](sheets/sheet3_functions.md) | Writing your own functions |
+| [Sheet 4: Real data](sheets/sheet4_real_data.md) | Reading a CSV file of scam reports, counting, totals, cleaning messy data |
+| [Sheet 5: Be the analyst](sheets/sheet5_questions.md) | Questions about the scam reports to answer yourself |
+| [Sheet 6: pandas](sheets/sheet6_pandas.md) | pandas tools, questions in three levels (level 3 is filtering), and charts |
 
-## Project
+**Sheets 4 to 6 need `fraud_reports.csv`.** Download it from the `sheets/` folder and save it in the same folder as your `.py` file or notebook.
 
-[Turtle race](turtle_race.md): build a racing game step by step, then add your own twist.
+## Notebooks from class
 
----
+| Notebook | What we did |
+|---|---|
+| [Day 1](notebooks/day1_notebook.ipynb) | Data types, lists, loops and if, reading a million payments, drawing a spiral |
+| [Day 2](notebooks/day2_notebook.ipynb) | Recap, input, functions, the talking computer |
+| [Day 3](notebooks/day3_notebook.ipynb) | Reading the scam reports with the csv module, then a first look at pandas |
 
-## Project: build your own Mini MoMo
+Open them in Jupyter, or click them on GitHub to read them. The file paths inside point to the teacher's laptop: change them to where the files are on yours.
 
-Build it step by step. Get each step working before you start the next one. `04_mini_momo.py` is one finished version, but try not to look until you're stuck.
+## Projects
 
-1. **Balance.** Make a `balance` variable and print it nicely.
-2. **Send money.** Ask who to send to and how much. Take it off the balance and print a receipt.
-3. **Not enough money.** If the amount is bigger than the balance, say so and don't send it.
-4. **Menu.** Use a `while True:` loop to show "1. Check balance, 2. Send money, 3. Exit" until the user picks 3.
-5. **Scam check.** Show a warning if the amount is GHS 5,000 or more. Ask "Are you sure?" and cancel if they say no.
-6. **New payees.** Keep a list of names you've paid. Warn if the name is new and the amount is GHS 1,000 or more.
-7. **Statement.** Save every payment to a file. When the app starts, read the file so it remembers who you've paid.
+- [Turtle race](projects/turtle_race.md): build a racing game step by step, then add your own twist.
+- [Mini MoMo](projects/mini_momo.md): build a tiny mobile money app with a scam check.
 
-**Ideas for more:** a PIN to log in, a daily limit, a "show my statement" option, your own scam rules. Look at the Sentra data for ideas: what do scam payments have in common?
+## Demos
+
+| File | What it does |
+|---|---|
+| `demos/01_spiral.py` | Draws a spiral in the colours of the Ghana flag |
+| `demos/02_ghana_flag.py` | Draws the flag of Ghana |
+| `demos/03_million_payments.py` | Reads all 1.17 million Sentra payments in a few seconds. Change `zip_path` to where `sentra_data.zip` is on your laptop |
+| `demos/04_mini_momo.py` | A tiny mobile money app with a scam check |
+| `demos/05_talking_laptop.py` | Makes your laptop talk. Type something and it says it out loud |
+
+To get a file: open it on GitHub, click the download button ("Download raw file"), then open it in IDLE and press F5.
+
+## Printouts
+
+The `print/` folder has PDFs of the sheets, ready to print: `0_cheatsheet`, `1_basics` (sheet 1), `2_next_steps` (sheets 2 and 3), `3_turtle_race`, `4_real_data` (sheets 4 and 5) and `5_pandas` (sheet 6).
