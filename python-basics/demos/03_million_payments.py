@@ -7,7 +7,7 @@ import os
 import time
 import zipfile
 
-zip_path = "/Users/daniel.wyatt/complydev/sentra-scam-payments/sentra_data.zip"
+zip_path = "/Users/daniel.wyatt/complydev/sentra-scam-payments/sentra_data.zip"  # Change to the path on your laptop!
 start = time.time()
 count = 0
 total = 0
