@@ -59,6 +59,7 @@ A short group presentation:
 | `data_catalogue.md` | What each file and column means, and how the files join |
 | `slides/` | The first lecture, as PowerPoint and PDF |
 | `python-basics/` | The Python course: exercise sheets, class notebooks, projects, demos and printable PDFs. Start with its README |
+| `homework/` | Homework to do in groups, with a PDF to print |
 | `setup.pdf` | Laptop setup, step by step with screenshots |
 | `colab_getting_started.ipynb` | A starter notebook for Google Colab, which runs in the browser with nothing to install. [Open it in Colab](https://colab.research.google.com/github/DataMonsterBoy/sentra-scam-payments/blob/main/colab_getting_started.ipynb) |
 

@@ -1,4 +1,4 @@
-# Sheet 7: Homework
+# Homework: payments
 
 Work in your group. Hand it in by the **end of Thursday**.
 
@@ -106,7 +106,7 @@ print(df.head)
 
 ## Part 3: Questions
 
-Use your tools from sheet 6.
+Use your pandas tools from sheet 6 in `python-basics`.
 
 ### How much?
 
