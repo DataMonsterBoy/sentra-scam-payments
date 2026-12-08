@@ -42,8 +42,9 @@ Do them in order. Each exercise explains one idea, gives an example, then asks y
 | [Sheet 4: Real data](sheets/sheet4_real_data.md) | Reading a CSV file of scam reports, counting, totals, cleaning messy data |
 | [Sheet 5: Be the analyst](sheets/sheet5_questions.md) | Questions about the scam reports to answer yourself |
 | [Sheet 6: pandas](sheets/sheet6_pandas.md) | pandas tools, questions in three levels (level 3 is filtering), and charts |
+| [Sheet 7: Homework](sheets/sheet7_homework.md) | Group homework on `payments.csv`: fix the bugs, answer questions, clean the data |
 
-**Sheets 4 to 6 need `fraud_reports.csv`.** Download it from the `sheets/` folder and save it in the same folder as your `.py` file or notebook.
+**Sheets 4 to 6 need `fraud_reports.csv`.** Sheet 7 needs `payments.csv` from the Sentra data. Download it from the `sheets/` folder and save it in the same folder as your `.py` file or notebook.
 
 ## Notebooks from class
 
@@ -74,4 +75,4 @@ To get a file: open it on GitHub, click the download button ("Download raw file"
 
 ## Printouts
 
-The `print/` folder has PDFs of the sheets, ready to print: `0_cheatsheet`, `1_basics` (sheet 1), `2_next_steps` (sheets 2 and 3), `3_turtle_race`, `4_real_data` (sheets 4 and 5) and `5_pandas` (sheet 6).
+The `print/` folder has PDFs of the sheets, ready to print: `0_cheatsheet`, `1_basics` (sheet 1), `2_next_steps` (sheets 2 and 3), `3_turtle_race`, `4_real_data` (sheets 4 and 5), `5_pandas` (sheet 6) and `6_homework` (sheet 7).
